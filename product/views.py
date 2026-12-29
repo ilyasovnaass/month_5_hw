@@ -2,7 +2,7 @@ from rest_framework.decorators import api_view
 from rest_framework import status
 from rest_framework.response import Response
 from .models import Category, Product, Review
-from .serializers import CategorySerializers, ProductSerializers, Reviewserializers
+from .serializers import CategorySerializers, ProductSerializers, Reviewserializers, ProductWithReviewsSerializers
 from django.shortcuts import get_object_or_404
 
 
@@ -65,6 +65,15 @@ def product_detail_api_view(request, id):
 def review_detail_api_view(request, id):
     review = get_object_or_404(Review, id=id)
     data = Reviewserializers(review).data
+    return Response(
+        status=status.HTTP_200_OK,
+        data=data
+    )
+
+@api_view(['GET'])
+def product_and_reviews_aoi_view(request):
+    product = Product.objects.all()
+    data = ProductWithReviewsSerializers(product, many=True).data
     return Response(
         status=status.HTTP_200_OK,
         data=data
